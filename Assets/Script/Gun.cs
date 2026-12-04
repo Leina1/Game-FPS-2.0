@@ -7,6 +7,8 @@ public class Gun : MonoBehaviour
     public float reloadTime = 1f;
     public float fireRate = 0.12f;
     public int magSize = 30;
+    public float bodyDamage = 45f;
+    public float headshotDamage = 120f;
 
     [Header("References")]
     public GameObject bullet;
@@ -65,12 +67,41 @@ public class Gun : MonoBehaviour
 
             if (bullet != null && bulletSpawnPoint != null)
             {
-                // Đạn bay theo đúng hướng Camera đang chỉa tới (bao gồm cả độ giật tâm)
-                Quaternion shootDirection = (playerLook != null && playerLook.cam != null)
-                    ? playerLook.cam.rotation
-                    : bulletSpawnPoint.rotation;
+                // Bắn Ray từ chính giữa Viewport Camera (0.5, 0.5) để đạn từ đầu nòng hội tụ đúng tâm ngắm
+                Quaternion shootDirection = bulletSpawnPoint.rotation;
+                Camera mainCam = Camera.main;
+                if (mainCam == null && playerLook != null && playerLook.cam != null)
+                {
+                    mainCam = playerLook.cam.GetComponent<Camera>();
+                }
 
-                Instantiate(bullet, bulletSpawnPoint.position, shootDirection);
+                if (mainCam != null)
+                {
+                    Ray ray = mainCam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+                    int ignoreMask = 1 << LayerMask.NameToLayer("Ignore Raycast");
+                    int playerLayer = LayerMask.NameToLayer("Player");
+                    if (playerLayer >= 0) ignoreMask |= (1 << playerLayer);
+                    int rayMask = ~ignoreMask;
+
+                    Vector3 targetPoint = ray.GetPoint(150f);
+                    if (Physics.Raycast(ray, out RaycastHit hit, 150f, rayMask, QueryTriggerInteraction.Collide) && hit.distance > 0.5f)
+                    {
+                        targetPoint = hit.point;
+                    }
+
+                    Vector3 aimDir = (targetPoint - bulletSpawnPoint.position).normalized;
+                    if (aimDir.sqrMagnitude > 0.0001f)
+                    {
+                        shootDirection = Quaternion.LookRotation(aimDir);
+                    }
+                }
+
+                GameObject spawned = Instantiate(bullet, bulletSpawnPoint.position, shootDirection);
+                if (spawned.TryGetComponent(out Bullet b))
+                {
+                    b.damage = bodyDamage;
+                    b.headshotDamage = headshotDamage;
+                }
             }
 
             if (weaponFlash != null && bulletSpawnPoint != null)
@@ -84,6 +115,8 @@ public class Gun : MonoBehaviour
             {
                 playerLook.AddRecoil(cameraVerticalRecoil, cameraHorizontalRecoil);
             }
+
+            CrosshairUI.NotifyShoot();
 
             StopCoroutine(nameof(Recoil));
             StartCoroutine(nameof(Recoil));
