@@ -13,6 +13,12 @@ public class PickUp : MonoBehaviour
     private bool isLookedAt = false;
     private Camera playerCam;
     private PlayerShooting player;
+    private int savedAmmo = -1;
+
+    public void SetSavedAmmo(int ammo)
+    {
+        savedAmmo = ammo;
+    }
 
     void Start()
     {
@@ -79,6 +85,10 @@ public class PickUp : MonoBehaviour
         // Giữ nguyên Position, Rotation và Scale đã căn bên phải trong Prefab AK47
         GameObject newWeapon = Instantiate(weaponPrefab, player.gunHolder);
         player.gun = newWeapon.GetComponent<Gun>();
+        if (savedAmmo >= 0 && player.gun != null)
+        {
+            player.gun.SetInitialAmmo(savedAmmo);
+        }
 
         Destroy(gameObject);
     }

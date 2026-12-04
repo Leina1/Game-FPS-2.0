@@ -29,8 +29,18 @@ public class Gun : MonoBehaviour
   
 
     private int currentAmmo;
+    private int initialAmmoOverride = -1;
     private bool isReloading = false;
     private float nextTimeToFire = 0f;
+
+    public int CurrentAmmo => currentAmmo;
+    public bool IsReloading => isReloading;
+
+    public void SetInitialAmmo(int ammo)
+    {
+        initialAmmoOverride = Mathf.Clamp(ammo, 0, magSize);
+        currentAmmo = initialAmmoOverride;
+    }
 
     private Quaternion initialRotation;
     private Vector3 initialPosition;
@@ -38,7 +48,7 @@ public class Gun : MonoBehaviour
 
     void Start()
     {
-        currentAmmo = magSize;
+        currentAmmo = (initialAmmoOverride >= 0) ? initialAmmoOverride : magSize;
         initialRotation = transform.localRotation;
         initialPosition = transform.localPosition;
 
@@ -120,12 +130,26 @@ public class Gun : MonoBehaviour
 
             StopCoroutine(nameof(Recoil));
             StartCoroutine(nameof(Recoil));
+
+            if (currentAmmo <= 0)
+            {
+                StartCoroutine(Reload());
+            }
         }
     }
 
     IEnumerator Reload()
     {
+        if (isReloading)
+            yield break;
+
         isReloading = true;
+
+        if (TryGetComponent(out SniperScope scope))
+        {
+            scope.ExitScope();
+        }
+
         transform.localPosition = initialPosition;
 
         Quaternion targetRotation = Quaternion.Euler(initialRotation.eulerAngles + reloadRotationOffset);
@@ -194,6 +218,10 @@ public class Gun : MonoBehaviour
             Vector3 dropPos = camTransform.position + camTransform.forward * 0.8f;
 
             GameObject dropped = Instantiate(droppedWeapon, dropPos, Quaternion.identity);
+            if (dropped.TryGetComponent(out PickUp pickUp))
+            {
+                pickUp.SetSavedAmmo(currentAmmo);
+            }
             if (dropped.TryGetComponent(out Rigidbody rb))
             {
                 rb.AddForce(camTransform.forward * 3f + Vector3.up * 1.5f, ForceMode.Impulse);
