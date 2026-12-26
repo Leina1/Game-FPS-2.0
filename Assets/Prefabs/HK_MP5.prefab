@@ -48,8 +48,8 @@ MonoBehaviour:
   reloadTime: 1.2
   fireRate: 0.075
   magSize: 30
-  bodyDamage: 25
-  headshotDamage: 60
+  bodyDamage: 26
+  headshotDamage: 70
   bullet: {fileID: 5341742223406746680, guid: 9c3cddd6060b7cc4eadfb9cefcf6e7db, type: 3}
   bulletSpawnPoint: {fileID: 882608346633132595}
   weaponFlash: {fileID: 3630732384062805184, guid: beae5846fe9e81742aaa440b3ef461db, type: 3}

@@ -34,6 +34,12 @@ public class PlayerShooting : MonoBehaviour
     }
     public void OnDrop()
     {
+        if (TryGetComponent(out WeaponManager weaponManager))
+        {
+            weaponManager.DropCurrentPrimary();
+            return;
+        }
+
         if (gun != null)
         {
             gun.Drop();

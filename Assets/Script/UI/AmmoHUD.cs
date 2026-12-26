@@ -4,10 +4,12 @@ using UnityEngine.UI;
 public class AmmoHUD : MonoBehaviour
 {
     private PlayerShooting playerShooting;
+    private WeaponManager weaponManager;
     private GameObject panelObj;
     private Text weaponNameText;
     private Text currentAmmoText;
     private Text maxAmmoText;
+    private Text grenadeStatusText;
     private Image ammoFillBar;
 
     private static readonly Color NormalColor = Color.white;
@@ -17,6 +19,7 @@ public class AmmoHUD : MonoBehaviour
     void Start()
     {
         playerShooting = FindFirstObjectByType<PlayerShooting>();
+        if (playerShooting != null) weaponManager = playerShooting.GetComponent<WeaponManager>();
         BuildHUD();
     }
 
@@ -27,10 +30,30 @@ public class AmmoHUD : MonoBehaviour
             playerShooting = FindFirstObjectByType<PlayerShooting>();
             if (playerShooting == null) return;
         }
+        if (weaponManager == null) weaponManager = playerShooting.GetComponent<WeaponManager>();
+
+        if (grenadeStatusText != null && weaponManager != null)
+        {
+            string nStr = weaponManager.HasNade ? "[3] NADE: 1" : "[3] NADE: 0";
+            string sStr = weaponManager.HasSmoke ? "[4] SMOKE: 1" : "[4] SMOKE: 0";
+            grenadeStatusText.text = $"{nStr}   |   {sStr}";
+        }
 
         Gun gun = playerShooting.gun;
         if (gun == null)
         {
+            if (weaponManager != null && (weaponManager.CurrentSlot == 3 || weaponManager.CurrentSlot == 4))
+            {
+                if (panelObj != null && !panelObj.activeSelf) panelObj.SetActive(true);
+                weaponNameText.text = weaponManager.CurrentSlot == 3 ? "FRAG NADE  •  [Q] THROW" : "SMOKE GRENADE  •  [Q] THROW";
+                currentAmmoText.text = "1";
+                currentAmmoText.color = NormalColor;
+                maxAmmoText.text = "/ 1";
+                ammoFillBar.color = new Color(0.96f, 0.74f, 0.2f, 1f);
+                ammoFillBar.rectTransform.anchorMax = new Vector2(1f, 1f);
+                return;
+            }
+
             if (panelObj != null && panelObj.activeSelf) panelObj.SetActive(false);
             return;
         }
@@ -134,6 +157,9 @@ public class AmmoHUD : MonoBehaviour
         ammoFillBar = barFill.AddComponent<Image>();
         ammoFillBar.color = new Color(0.96f, 0.74f, 0.2f, 1f);
         ammoFillBar.raycastTarget = false;
+
+        grenadeStatusText = CreateText("GrenadeStatus", panelObj.transform, font, "[3] NADE: 0   |   [4] SMOKE: 0", 11, FontStyle.Bold,
+            new Color(0.75f, 0.84f, 0.92f, 0.95f), new Vector2(14f, 92f), new Vector2(215f, 18f), TextAnchor.MiddleLeft);
     }
 
     private Text CreateText(string name, Transform parent, Font font, string content, int size, FontStyle style, Color color, Vector2 pos, Vector2 box, TextAnchor align)

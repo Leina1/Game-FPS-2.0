@@ -44,6 +44,7 @@ public class Gun : MonoBehaviour
 
     private Quaternion initialRotation;
     private Vector3 initialPosition;
+    private bool hasInitializedPose = false;
     private Vector3 reloadRotationOffset = new Vector3(66, 50, 50);
 
     void Start()
@@ -51,6 +52,7 @@ public class Gun : MonoBehaviour
         currentAmmo = (initialAmmoOverride >= 0) ? initialAmmoOverride : magSize;
         initialRotation = transform.localRotation;
         initialPosition = transform.localPosition;
+        hasInitializedPose = true;
 
         // Tự tìm PlayerLook trên object cha nếu bạn quên kéo thả ngoài Inspector
         if (playerLook == null)
@@ -184,6 +186,23 @@ public class Gun : MonoBehaviour
         StartCoroutine(Reload());
     }
 
+    public void CancelReloadAndResetPose()
+    {
+        StopAllCoroutines();
+        isReloading = false;
+
+        if (hasInitializedPose)
+        {
+            transform.localPosition = initialPosition;
+            transform.localRotation = initialRotation;
+        }
+
+        if (TryGetComponent(out SniperScope scope))
+        {
+            scope.ExitScope();
+        }
+    }
+
     private IEnumerator Recoil()
     {
         Vector3 recoilTargetPos = initialPosition + new Vector3(0f, 0f, -recoilDistance);
@@ -218,6 +237,7 @@ public class Gun : MonoBehaviour
             Vector3 dropPos = camTransform.position + camTransform.forward * 0.8f;
 
             GameObject dropped = Instantiate(droppedWeapon, dropPos, Quaternion.identity);
+            MatchManager.RegisterDroppedWeapon(dropped);
             if (dropped.TryGetComponent(out PickUp pickUp))
             {
                 pickUp.SetSavedAmmo(currentAmmo);

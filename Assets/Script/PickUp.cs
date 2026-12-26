@@ -80,6 +80,13 @@ public class PickUp : MonoBehaviour
     {
         if (!isLookedAt) return;
 
+        if (player != null && player.TryGetComponent(out WeaponManager weaponManager))
+        {
+            weaponManager.EquipPrimaryFromPickup(weaponPrefab, savedAmmo);
+            Destroy(gameObject);
+            return;
+        }
+
         player.OnDrop(); // Nếu đang cầm vũ khí, thả vũ khí hiện tại trước khi nhặt vũ khí mới
 
         // Giữ nguyên Position, Rotation và Scale đã căn bên phải trong Prefab AK47

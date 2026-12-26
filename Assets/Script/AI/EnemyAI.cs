@@ -83,14 +83,14 @@ public class EnemyAI : MonoBehaviour
 
     // Sensing cache
     private float sightTimer = 0f;
-    private bool cachedLOS = false;
+    protected bool cachedLOS = false;
 
     // Chase / search memory
-    private Vector3 lastKnownPlayerPos;
-    private float timeSinceSeen = 0f;
-    private float repathTimer = 0f;
+    protected Vector3 lastKnownPlayerPos;
+    protected float timeSinceSeen = 0f;
+    protected float repathTimer = 0f;
     private float searchTimer = 0f;
-    private float attackLostSightTimer = 0f;
+    protected float attackLostSightTimer = 0f;
 
     // Stuck detection
     private float stuckTimer = 0f;
@@ -376,13 +376,16 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>Raycast thật sự (tốn hơn). Update() gọi hàm này định kỳ và lưu vào cachedLOS.</summary>
-    protected bool HasLineOfSight()
+    protected virtual bool HasLineOfSight()
     {
         if (playerTarget == null)
             return false;
 
         Vector3 eyePos = GetEyePosition();
         Vector3 targetPos = GetPlayerTargetPoint();
+        if (SmokeCloud.IsLineBlocked(eyePos, targetPos))
+            return false;
+
         Vector3 dir = targetPos - eyePos;
         float dist = dir.magnitude;
 
@@ -756,9 +759,12 @@ public class EnemyAI : MonoBehaviour
             if (currentState != AIState.Attack || (health != null && health.IsDead) || playerTarget == null)
                 break;
 
+            if (SmokeCloud.IsLineBlocked(GetEyePosition(), GetPlayerTargetPoint()))
+                break;
+
             if (weapon != null)
             {
-                weapon.Shoot(GetPlayerTargetPoint());
+                weapon.Shoot(GetPlayerTargetPoint(), aimYawOffset);
             }
 
             yield return new WaitForSeconds(interval);
@@ -902,7 +908,7 @@ public class EnemyAI : MonoBehaviour
         return false;
     }
 
-    protected void FaceTarget(Vector3 targetPos)
+    protected virtual void FaceTarget(Vector3 targetPos)
     {
         Vector3 direction = targetPos - transform.position;
         direction.y = 0f;

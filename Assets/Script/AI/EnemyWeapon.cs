@@ -6,6 +6,10 @@ public class EnemyWeapon : MonoBehaviour
     public float damage = 15f;
     public float spreadAngle = 4f;
 
+    [Header("Aim & Line-of-Sight Gate")]
+    public float maxAimAngle = 20f;
+    public LayerMask obstacleMask = ~0;
+
     public Transform firePoint;
     public GameObject bulletPrefab;
     public GameObject weaponFlash;
@@ -48,18 +52,44 @@ public class EnemyWeapon : MonoBehaviour
         Shoot(firePoint.position + firePoint.forward * 10f);
     }
 
-    public void Shoot(Vector3 targetPosition)
+    public void Shoot(Vector3 targetPosition, float yawOffset = 0f)
     {
         if (bulletPrefab == null || firePoint == null)
             return;
 
-        nextTimeToFire = Time.time + fireRate;
+        // 1. Only fire when Boss body/aim is turned toward Player within maxAimAngle
+        Vector3 flatAim = Quaternion.Euler(0f, -yawOffset, 0f) * transform.forward;
+        flatAim.y = 0f;
+        Vector3 flatToTarget = targetPosition - transform.position;
+        flatToTarget.y = 0f;
+        if (flatAim.sqrMagnitude > 0.001f && flatToTarget.sqrMagnitude > 0.001f)
+        {
+            if (Vector3.Angle(flatAim.normalized, flatToTarget.normalized) > maxAimAngle)
+                return;
+        }
+
+        // 2. Block shooting through SmokeCloud or walls
+        if (SmokeCloud.IsLineBlocked(firePoint.position, targetPosition))
+            return;
 
         Vector3 shootDir = (targetPosition - firePoint.position).normalized;
         if (shootDir == Vector3.zero)
         {
             shootDir = firePoint.forward;
         }
+
+        float dist = Vector3.Distance(firePoint.position, targetPosition);
+        int ignoreMask = (1 << LayerMask.NameToLayer("Ignore Raycast"));
+        int enemyLayer = LayerMask.NameToLayer("Enemy");
+        int playerLayer = LayerMask.NameToLayer("Player");
+        if (enemyLayer >= 0) ignoreMask |= (1 << enemyLayer);
+        if (playerLayer >= 0) ignoreMask |= (1 << playerLayer);
+        if (Physics.Raycast(firePoint.position, shootDir, dist, obstacleMask & ~ignoreMask, QueryTriggerInteraction.Ignore))
+        {
+            return;
+        }
+
+        nextTimeToFire = Time.time + fireRate;
 
         Quaternion baseRotation = Quaternion.LookRotation(shootDir);
         firePoint.rotation = baseRotation;

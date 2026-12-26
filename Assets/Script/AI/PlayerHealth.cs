@@ -48,4 +48,11 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
+
+    public void ResetHealth()
+    {
+        currentHealth = maxHealth;
+        IsDead = false;
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
 }

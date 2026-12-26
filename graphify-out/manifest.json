@@ -1,0 +1,392 @@
+{
+  ".vscode/extensions.json": {
+    "mtime": 1795517498.5637155,
+    "seen": 1797824267.886652,
+    "ast_hash": "a9819ba4d76ccd81cf1f7b18e06c77d0",
+    "semantic_hash": ""
+  },
+  ".vscode/launch.json": {
+    "mtime": 1795517498.567251,
+    "seen": 1797824267.886652,
+    "ast_hash": "b939dea735cf9d32842d6a2c44474427",
+    "semantic_hash": ""
+  },
+  ".vscode/settings.json": {
+    "mtime": 1795517498.56625,
+    "seen": 1797824267.886652,
+    "ast_hash": "fa945c8a869ec0f3b8061ecab7f8f5df",
+    "semantic_hash": ""
+  },
+  "Assets/Editor/SwapBossToSwat.cs": {
+    "mtime": 1796473591.2431753,
+    "seen": 1797824267.886652,
+    "ast_hash": "966de83994fe4d1d58e84105cdbc3ca4",
+    "semantic_hash": ""
+  },
+  "Assets/Script/AI/BossController.cs": {
+    "mtime": 1798026568.6302738,
+    "seen": 1798178524.6950114,
+    "ast_hash": "28e113efa9dada08440a5b8f9ed48b59",
+    "semantic_hash": ""
+  },
+  "Assets/Script/AI/EnemyAI.cs": {
+    "mtime": 1798025470.110633,
+    "seen": 1798178524.6950114,
+    "ast_hash": "6fbe10de61f66369cd09909ce5bd18fd",
+    "semantic_hash": ""
+  },
+  "Assets/Script/AI/EnemyHealth.cs": {
+    "mtime": 1798026225.585396,
+    "seen": 1798178524.6950114,
+    "ast_hash": "20f03bd6c8a75560b8dd453b57995039",
+    "semantic_hash": ""
+  },
+  "Assets/Script/AI/EnemyWeapon.cs": {
+    "mtime": 1798025470.0644705,
+    "seen": 1798178524.6950114,
+    "ast_hash": "85470b0ba0e4553581a2cd7967391122",
+    "semantic_hash": ""
+  },
+  "Assets/Script/AI/Hitbox.cs": {
+    "mtime": 1796386644.8662913,
+    "seen": 1797824267.886652,
+    "ast_hash": "1dbbb137754222a91051f15719b4e26e",
+    "semantic_hash": ""
+  },
+  "Assets/Script/AI/PlayerHealth.cs": {
+    "mtime": 1797828451.7150927,
+    "seen": 1797833462.698138,
+    "ast_hash": "0d280f600f406fd9b98452bd907b2a0f",
+    "semantic_hash": ""
+  },
+  "Assets/Script/Bullet.cs": {
+    "mtime": 1798026568.58253,
+    "seen": 1798178524.6950114,
+    "ast_hash": "71bee783079b1cf8d7807861a06fc78b",
+    "semantic_hash": ""
+  },
+  "Assets/Script/DestroyAfterTime.cs": {
+    "mtime": 1795680835.43644,
+    "seen": 1797824267.886652,
+    "ast_hash": "736f38476d8e87ac62d6619bf0fa99b0",
+    "semantic_hash": ""
+  },
+  "Assets/Script/Gun.cs": {
+    "mtime": 1797831950.147216,
+    "seen": 1797833462.698138,
+    "ast_hash": "866041d12ca136d8ac66c8dcacec2d64",
+    "semantic_hash": ""
+  },
+  "Assets/Script/PickUp.cs": {
+    "mtime": 1797825435.0925083,
+    "seen": 1797833462.698138,
+    "ast_hash": "f4d42e216d4b4ee404469fea1d188607",
+    "semantic_hash": ""
+  },
+  "Assets/Script/PlayerLook.cs": {
+    "mtime": 1796274697.4904847,
+    "seen": 1797824267.886652,
+    "ast_hash": "7b8d0d02964ea209f89199d5396c2161",
+    "semantic_hash": ""
+  },
+  "Assets/Script/PlayerMovement.cs": {
+    "mtime": 1795582468.417344,
+    "seen": 1797824267.886652,
+    "ast_hash": "a2086b00bbbd3287aeff034819be1701",
+    "semantic_hash": ""
+  },
+  "Assets/Script/PlayerShooting.cs": {
+    "mtime": 1797825435.107604,
+    "seen": 1797833462.698138,
+    "ast_hash": "9e02f4521944584ef1916cc5ebac066c",
+    "semantic_hash": ""
+  },
+  "Assets/Script/SniperScope.cs": {
+    "mtime": 1796393988.1930487,
+    "seen": 1797824267.886652,
+    "ast_hash": "dd4693bc71d95a272e5897483b7cf100",
+    "semantic_hash": ""
+  },
+  "Assets/Script/UI/AmmoHUD.cs": {
+    "mtime": 1797826687.9985006,
+    "seen": 1797833462.698138,
+    "ast_hash": "f673e4a33c5b3adc8c702b7e72f81162",
+    "semantic_hash": ""
+  },
+  "Assets/Script/UI/CrosshairUI.cs": {
+    "mtime": 1796386055.451387,
+    "seen": 1797824267.886652,
+    "ast_hash": "43a8fafdcf3202d5ec96f4c788220727",
+    "semantic_hash": ""
+  },
+  "Assets/Script/UI/PlayerHealthHUD.cs": {
+    "mtime": 1797828451.7543185,
+    "seen": 1797833462.698138,
+    "ast_hash": "77d238d33cbf67185c87812074066284",
+    "semantic_hash": ""
+  },
+  "Assets/Script/UI/WeaponShopUI.cs": {
+    "mtime": 1798025458.818606,
+    "seen": 1798178524.6950114,
+    "ast_hash": "f96ad7a96a64522fe5f1e02dc23ed65f",
+    "semantic_hash": ""
+  },
+  "Assets/Settings/TutorialInfo/Editor/ReadmeEditor.cs": {
+    "mtime": 1790865459.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "5fd3655c2512c35f8d28a3b98386f3f6",
+    "semantic_hash": ""
+  },
+  "Assets/Settings/TutorialInfo/Readme.cs": {
+    "mtime": 1790865459.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "82943f24ee8633ce1b631a2e65aa19a9",
+    "semantic_hash": ""
+  },
+  "Assets/input/PlayerInput.cs": {
+    "mtime": 1795775059.2825837,
+    "seen": 1797824267.886652,
+    "ast_hash": "eecbf84a67e97d6802a402a64a3ddc9b",
+    "semantic_hash": ""
+  },
+  "Packages/manifest.json": {
+    "mtime": 1796270281.4051123,
+    "seen": 1797824267.886652,
+    "ast_hash": "05b2b14f19820a56b71355742e98d02a",
+    "semantic_hash": ""
+  },
+  "Packages/packages-lock.json": {
+    "mtime": 1796270281.4073262,
+    "seen": 1797824267.886652,
+    "ast_hash": "7a77560886fb353daf69d2a6e81449e3",
+    "semantic_hash": ""
+  },
+  "ProjectSettings/Packages/com.unity.ai.assistant/Settings.json": {
+    "mtime": 1795517725.2573233,
+    "seen": 1797824267.886652,
+    "ast_hash": "4f9c21d5609f1a76712f4f1619c9291d",
+    "semantic_hash": ""
+  },
+  "ProjectSettings/SceneTemplateSettings.json": {
+    "mtime": 1790865459.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "eeb26e313b89cd9334b828428a4847ef",
+    "semantic_hash": ""
+  },
+  ".antigravity/rules/unity-fps.md": {
+    "mtime": 1796207247.9013362,
+    "seen": 1797824267.886652,
+    "ast_hash": "84e4ee107207730984ca8fe9a23b3f54",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796380340.4953103,
+    "seen": 1797824267.886652,
+    "ast_hash": "0b6c9dc5e14dc62a18091e5793391ff2",
+    "semantic_hash": ""
+  },
+  "Assets/Models/csgo-ak47-wild-lotus/source/AK47-WILDLOTUS/readme.txt": {
+    "mtime": 1607863538.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "b42196aa066a24574a02a20c3c32d67c",
+    "semantic_hash": ""
+  },
+  "ProjectSettings/ProjectVersion.txt": {
+    "mtime": 1795517488.743793,
+    "seen": 1797824267.886652,
+    "ast_hash": "fa5f789f0b4725d2b166f9168035dd6d",
+    "semantic_hash": ""
+  },
+  "Assets/LowPolyWeapons_LITE/Texture/WeaponsLite_Texture_01.png": {
+    "mtime": 1675443859.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "727570d6bbf0ef3e595065ad9463e523",
+    "semantic_hash": ""
+  },
+  "Assets/Models/SwatGuy/Textures/Ch15_1001_Diffuse.png": {
+    "mtime": 1796473649.6719725,
+    "seen": 1797824267.886652,
+    "ast_hash": "c1e17786f1ae7e73fa9ce864c5142b71",
+    "semantic_hash": ""
+  },
+  "Assets/Models/SwatGuy/Textures/Ch15_1001_Glossiness.png": {
+    "mtime": 1796473649.7046702,
+    "seen": 1797824267.886652,
+    "ast_hash": "889ad76cf97e72eb71ad37d51d4e841a",
+    "semantic_hash": ""
+  },
+  "Assets/Models/SwatGuy/Textures/Ch15_1001_Normal.png": {
+    "mtime": 1796473649.7513578,
+    "seen": 1797824267.886652,
+    "ast_hash": "64667308bcfc166926b9cb18c38c3075",
+    "semantic_hash": ""
+  },
+  "Assets/Models/SwatGuy/Textures/Ch15_1001_Specular.png": {
+    "mtime": 1796473649.6874702,
+    "seen": 1797824267.886652,
+    "ast_hash": "2caae23cdb2fd32901edc2ca00846dbe",
+    "semantic_hash": ""
+  },
+  "Assets/Models/SwatGuy/Textures/Ch15_1002_Diffuse.png": {
+    "mtime": 1796473649.6865678,
+    "seen": 1797824267.886652,
+    "ast_hash": "95dbdb8c2f16d9b31ec9734ca7b5290c",
+    "semantic_hash": ""
+  },
+  "Assets/Models/SwatGuy/Textures/Ch15_1002_Emissive.png": {
+    "mtime": 1796473649.6874702,
+    "seen": 1797824267.886652,
+    "ast_hash": "21cb01394b3612272b0b5d0e9de6a3a4",
+    "semantic_hash": ""
+  },
+  "Assets/Models/SwatGuy/Textures/Ch15_1002_Glossiness.png": {
+    "mtime": 1796473649.7101982,
+    "seen": 1797824267.886652,
+    "ast_hash": "717b228b8d5e21a76afd5979dbfc1a0c",
+    "semantic_hash": ""
+  },
+  "Assets/Models/SwatGuy/Textures/Ch15_1002_Normal.png": {
+    "mtime": 1796473649.7807221,
+    "seen": 1797824267.886652,
+    "ast_hash": "4b6fcf3248213fac869c2a3b96c42918",
+    "semantic_hash": ""
+  },
+  "Assets/Models/SwatGuy/Textures/Ch15_1002_Specular.png": {
+    "mtime": 1796473649.697041,
+    "seen": 1797824267.886652,
+    "ast_hash": "fd5b1435c47ea5e273a1a037254853d7",
+    "semantic_hash": ""
+  },
+  "Assets/Models/csgo-ak47-wild-lotus/textures/ak_island_floral.png": {
+    "mtime": 1793664430.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "5a17abe2539094fb085fba6ee724cc59",
+    "semantic_hash": ""
+  },
+  "Assets/Models/gign-cscz-counter-strike-condition-zero/textures/Helmet_gign.png": {
+    "mtime": 1793664430.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "b6fc48cb470a31def6c2864ee86aef5f",
+    "semantic_hash": ""
+  },
+  "Assets/Models/gign-cscz-counter-strike-condition-zero/textures/body.png": {
+    "mtime": 1793664430.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "f42e4881ac0c98deacec73d47cbaef32",
+    "semantic_hash": ""
+  },
+  "Assets/PolyOne/Free Gun/Texture/Plane.png": {
+    "mtime": 1739201665.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "76d8cb47e98e66d8f9eac0abe23e9253",
+    "semantic_hash": ""
+  },
+  "Assets/PolyOne/Free Gun/Texture/T_PropsFreeGun_BaseColor.png": {
+    "mtime": 1739201663.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "a182710def5ccb100ac5575758c02310",
+    "semantic_hash": ""
+  },
+  "Assets/Settings/TutorialInfo/Icons/URP.png": {
+    "mtime": 1790865459.0,
+    "seen": 1797824267.886652,
+    "ast_hash": "6d2f425093f43ca4866c76d333895ab8",
+    "semantic_hash": ""
+  },
+  "Assets/UI/WeaponIcons/icon_ak47.png": {
+    "mtime": 1796393774.688006,
+    "seen": 1797824267.886652,
+    "ast_hash": "25b59b85d71e3fe0477d17343f09055a",
+    "semantic_hash": ""
+  },
+  "Assets/UI/WeaponIcons/icon_barrett.png": {
+    "mtime": 1796393774.7506185,
+    "seen": 1797824267.886652,
+    "ast_hash": "b30555a4e754c17f8f35b4acd3a36045",
+    "semantic_hash": ""
+  },
+  "Assets/UI/WeaponIcons/icon_hk_mp5.png": {
+    "mtime": 1796393774.7385085,
+    "seen": 1797824267.886652,
+    "ast_hash": "82785bac05ffc98e25ac03e56601d8f5",
+    "semantic_hash": ""
+  },
+  "Assets/UI/WeaponIcons/icon_m16a1.png": {
+    "mtime": 1796393774.7147615,
+    "seen": 1797824267.886652,
+    "ast_hash": "1d6d155f1109e4e8876f97e0fd4c96d2",
+    "semantic_hash": ""
+  },
+  "Assets/UI/WeaponIcons/icon_m4a1.png": {
+    "mtime": 1796393774.7016263,
+    "seen": 1797824267.886652,
+    "ast_hash": "c1f786a5ac733f8ab2c8606b67c36583",
+    "semantic_hash": ""
+  },
+  "Assets/UI/WeaponIcons/icon_polyone_ak47.png": {
+    "mtime": 1796393774.7253764,
+    "seen": 1797824267.886652,
+    "ast_hash": "94eefadb36c745bd015bc068fd1ab2ed",
+    "semantic_hash": ""
+  },
+  "Assets/Script/GameMatchConfig.cs": {
+    "mtime": 1798026225.476517,
+    "seen": 1798178524.6950114,
+    "ast_hash": "515c4946db2d2cf9ef7a4c022c2dec60",
+    "semantic_hash": ""
+  },
+  "Assets/Script/GrenadeNade.cs": {
+    "mtime": 1797827334.5100014,
+    "seen": 1797833462.698138,
+    "ast_hash": "f24b6f124930eb958288da832c24617c",
+    "semantic_hash": ""
+  },
+  "Assets/Script/GrenadeSmoke.cs": {
+    "mtime": 1797827334.585207,
+    "seen": 1797833462.698138,
+    "ast_hash": "5e0064a805fb43826dcd6375e1e6eb41",
+    "semantic_hash": ""
+  },
+  "Assets/Script/MainMenuUI.cs": {
+    "mtime": 1798026225.5293758,
+    "seen": 1798178524.6950114,
+    "ast_hash": "4aafbe90ad7383bc554698098b47f59c",
+    "semantic_hash": ""
+  },
+  "Assets/Script/MatchManager.cs": {
+    "mtime": 1798026568.6646886,
+    "seen": 1798178524.6950114,
+    "ast_hash": "71e58bc507d9dd68478f2a82fb75eb16",
+    "semantic_hash": ""
+  },
+  "Assets/Script/SmokeCloud.cs": {
+    "mtime": 1797826661.7134824,
+    "seen": 1797833462.698138,
+    "ast_hash": "0536cd99a8ba26264be32edf3ce4d21e",
+    "semantic_hash": ""
+  },
+  "Assets/Script/WeaponManager.cs": {
+    "mtime": 1797830772.8985896,
+    "seen": 1797833462.698138,
+    "ast_hash": "6236d1fb6f2673283ae4399033663c1a",
+    "semantic_hash": ""
+  },
+  "Assets/Cosmic_Retro_Grenades_Pack_1_Demo/Readme.pdf": {
+    "mtime": 1762627043.0,
+    "seen": 1797833462.698138,
+    "ast_hash": "81259aa3a73cebee5dfca2a258a3ebc2",
+    "semantic_hash": ""
+  },
+  "Assets/Cosmic_Retro_Grenades_Pack_1_Demo/Textures/Cosmic_Retro_Grenades_Pack_1_Albedo.png": {
+    "mtime": 1762627044.0,
+    "seen": 1797833462.698138,
+    "ast_hash": "bec2a662c0f10f1dc55d4f547e527d33",
+    "semantic_hash": ""
+  },
+  "Assets/Cosmic_Retro_Grenades_Pack_1_Demo/Textures/Cosmic_Retro_Grenades_Pack_1_Emissive.png": {
+    "mtime": 1762627040.0,
+    "seen": 1797833462.698138,
+    "ast_hash": "dbff7dc0bde72c96c22ae606e89dfc25",
+    "semantic_hash": ""
+  }
+}

@@ -160,6 +160,7 @@ public class PlayerHealthHUD : MonoBehaviour
 
     private void HandlePlayerDeath()
     {
+        if (MatchManager.Instance != null) return;
         if (isGameOver) return;
         isGameOver = true;
 

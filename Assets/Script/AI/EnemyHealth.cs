@@ -26,6 +26,8 @@ public class EnemyHealth : MonoBehaviour
 
     public event Action<float, float> OnHealthChanged;
     public event Action OnDamaged;
+    public event Action<Vector3> OnHit;
+    public event Action<float> OnDamageTaken;
     public event Action OnDeath;
 
     void Start()
@@ -44,9 +46,13 @@ public class EnemyHealth : MonoBehaviour
         float finalDamage = amount * (1f - Mathf.Clamp(damageReduction, 0f, 0.9f));
         currentHealth = Mathf.Max(0f, currentHealth - finalDamage);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnDamageTaken?.Invoke(finalDamage);
         if (currentHealth > 0f)
         {
             OnDamaged?.Invoke();
+            PlayerHealth player = FindFirstObjectByType<PlayerHealth>();
+            Vector3 attackerPos = player != null ? player.transform.position : transform.position;
+            OnHit?.Invoke(attackerPos);
         }
 
         if (currentHealth <= 0f)

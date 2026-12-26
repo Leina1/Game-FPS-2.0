@@ -1,4 +1,4 @@
-using System;
+ using System;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -70,14 +70,51 @@ public class Bullet : MonoBehaviour
             if (hits.Length > 0)
             {
                 Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+
+                // If SphereCast hits both BodyHitbox and HeadHitbox on the same enemy, prioritize HeadHitbox
+                Collider bestHit = null;
+                Hitbox bestHitbox = null;
+                float firstEnemyHitDist = float.MaxValue;
+
                 foreach (RaycastHit hit in hits)
                 {
                     if (hit.collider == null || hit.collider.transform.IsChildOf(transform))
                         continue;
 
+                    if (!isEnemyBullet)
+                    {
+                        if (hit.collider.gameObject.layer == playerLayer || hit.collider.CompareTag("Player") || hit.collider.GetComponentInParent<PlayerHealth>() != null)
+                            continue;
+
+                        Hitbox hb = hit.collider.GetComponent<Hitbox>();
+                        if (hb != null)
+                        {
+                            if (firstEnemyHitDist == float.MaxValue)
+                                firstEnemyHitDist = hit.distance;
+
+                            if (hit.distance <= firstEnemyHitDist + 0.4f)
+                            {
+                                if (bestHitbox == null || hb.damageMultiplier > bestHitbox.damageMultiplier)
+                                {
+                                    bestHitbox = hb;
+                                    bestHit = hit.collider;
+                                }
+                            }
+                            continue;
+                        }
+                    }
+
+                    if (bestHit != null)
+                    {
+                        if (HandleHit(bestHit)) return;
+                    }
+
                     if (HandleHit(hit.collider))
                         return;
                 }
+
+                if (bestHit != null && HandleHit(bestHit))
+                    return;
             }
         }
 
